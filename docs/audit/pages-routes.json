@@ -1,0 +1,1029 @@
+[
+    {
+        "page": "a-propos",
+        "old": "a-propos.php",
+        "view": "resources\/views\/visiteur\/a-propos.blade.php",
+        "controller": "AProposController",
+        "roles": [],
+        "methods": "['GET']",
+        "functions": [
+            "fs_text",
+            "fs_e",
+            "fs_url"
+        ],
+        "tables": [],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "admin",
+        "old": "admin.php",
+        "view": "resources\/views\/admin\/admin.blade.php",
+        "controller": "AdminController",
+        "roles": [
+            "administrateur"
+        ],
+        "methods": "['GET','POST']",
+        "functions": [
+            "fsRequireRole",
+            "fs_verify_csrf",
+            "fsValidateProfessional",
+            "fsTextInput",
+            "fsExec",
+            "fs_flash",
+            "fs_redirect",
+            "fsPublicError",
+            "fsRows",
+            "fsOne",
+            "fsPageStart",
+            "fsErrors",
+            "fs_e",
+            "fs_url",
+            "fs_text",
+            "fs_icon",
+            "fsCsrfField",
+            "fsSelect",
+            "fsField",
+            "fsPagination",
+            "fsPageEnd"
+        ],
+        "tables": [
+            "categories",
+            "users",
+            "fs_donor_profiles",
+            "fs_users",
+            "verification_history",
+            "fs_contact_messages"
+        ],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace",
+            "admin"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "annonce",
+        "old": "annonce.php",
+        "view": "resources\/views\/donneur\/annonce.blade.php",
+        "controller": "AnnonceController",
+        "roles": [
+            "offreur"
+        ],
+        "methods": "['GET','POST']",
+        "functions": [
+            "fsRequireRole",
+            "fsDonorProfile",
+            "fsOne",
+            "fsRows",
+            "fs_verify_csrf",
+            "fsUploadedPhotos",
+            "fsUpdateListing",
+            "fsCreateListing",
+            "fs_flash",
+            "fs_redirect",
+            "fsPublicError",
+            "fsPageStart",
+            "fsErrors",
+            "fs_text",
+            "fsCsrfField",
+            "fsField",
+            "fsSelect",
+            "fs_e",
+            "fs_url",
+            "fsPageEnd"
+        ],
+        "tables": [
+            "fs_offres",
+            "fs_listing_allergens",
+            "categories",
+            "fs_listing_photos",
+            "allergens"
+        ],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace",
+            "membres",
+            "donneur"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "annonces",
+        "old": "annonces.php",
+        "view": "resources\/views\/donneur\/annonces.blade.php",
+        "controller": "AnnoncesController",
+        "roles": [
+            "offreur"
+        ],
+        "methods": "['GET','POST']",
+        "functions": [
+            "fsRequireRole",
+            "fsDonorProfile",
+            "fs_verify_csrf",
+            "fsListingStatus",
+            "fs_flash",
+            "fs_redirect",
+            "fsPublicError",
+            "fsOne",
+            "fsRows",
+            "fsPageStart",
+            "fsErrors",
+            "fs_e",
+            "fs_url",
+            "fs_text",
+            "fsCsrfField",
+            "fsPagination",
+            "fsPageEnd"
+        ],
+        "tables": [
+            "fs_offres",
+            "fs_listing_views",
+            "fs_commandes"
+        ],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace",
+            "membres",
+            "donneur"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "beneficiaire",
+        "old": "beneficiaire.php",
+        "view": "resources\/views\/beneficiaire\/beneficiaire.blade.php",
+        "controller": "BeneficiaireController",
+        "roles": [
+            "beneficiaire"
+        ],
+        "methods": "['GET']",
+        "functions": [
+            "fsRequireRole",
+            "fsOne",
+            "fsGetFavoriteListings",
+            "fsGetAvailableListings",
+            "fsPageStart",
+            "fs_text",
+            "fs_e",
+            "fs_url",
+            "fsOfferSection",
+            "fsRows",
+            "fs_json_html",
+            "fsPageEnd"
+        ],
+        "tables": [
+            "fs_user_profiles",
+            "fs_commandes",
+            "fs_offres"
+        ],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace",
+            "membres",
+            "beneficiaire"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "carte",
+        "old": "carte.php",
+        "view": "resources\/views\/beneficiaire\/carte.blade.php",
+        "controller": "CarteController",
+        "roles": [
+            "beneficiaire"
+        ],
+        "methods": "['GET']",
+        "functions": [
+            "fsRequireRole",
+            "fsOne",
+            "fsPageStart",
+            "fsPageEnd"
+        ],
+        "tables": [
+            "fs_user_profiles"
+        ],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace",
+            "membres",
+            "beneficiaire"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "commandes",
+        "old": "commandes.php",
+        "view": "resources\/views\/beneficiaire\/commandes.blade.php",
+        "controller": "CommandesController",
+        "roles": [
+            "beneficiaire"
+        ],
+        "methods": "['GET','POST']",
+        "functions": [
+            "fsRequireRole",
+            "fs_verify_csrf",
+            "fsRateDonor",
+            "fsCancelReservation",
+            "fs_flash",
+            "fs_redirect",
+            "fsPublicError",
+            "fsOne",
+            "fsRows",
+            "fsPageStart",
+            "fsErrors",
+            "fs_text",
+            "fs_e",
+            "fs_url",
+            "fsCsrfField",
+            "fsSelect",
+            "fsField",
+            "fsPagination",
+            "fsPageEnd"
+        ],
+        "tables": [
+            "fs_commandes",
+            "fs_reviews",
+            "fs_offres",
+            "fs_donor_profiles",
+            "fs_reservation_history"
+        ],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace",
+            "membres",
+            "beneficiaire"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "comment-ca-marche",
+        "old": "comment-ca-marche.php",
+        "view": "resources\/views\/visiteur\/comment-ca-marche.blade.php",
+        "controller": "CommentCaMarcheController",
+        "roles": [],
+        "methods": "['GET']",
+        "functions": [
+            "fs_text",
+            "fs_e",
+            "fs_url",
+            "fs_faq"
+        ],
+        "tables": [],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "conditions",
+        "old": "conditions.php",
+        "view": "resources\/views\/visiteur\/conditions.blade.php",
+        "controller": "ConditionsController",
+        "roles": [],
+        "methods": "['GET']",
+        "functions": [
+            "fs_text"
+        ],
+        "tables": [],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "confidentialite",
+        "old": "confidentialite.php",
+        "view": "resources\/views\/visiteur\/confidentialite.blade.php",
+        "controller": "ConfidentialiteController",
+        "roles": [],
+        "methods": "['GET']",
+        "functions": [
+            "fs_text",
+            "fs_e",
+            "fs_url"
+        ],
+        "tables": [],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "connexion",
+        "old": "connexion.php",
+        "view": "resources\/views\/auth\/connexion.blade.php",
+        "controller": "ConnexionController",
+        "roles": [],
+        "methods": "['GET','POST']",
+        "functions": [
+            "fs_current_user",
+            "fsRedirectByRole",
+            "fs_is_database_available",
+            "fs_verify_csrf",
+            "fsLoginUser",
+            "fsPublicError",
+            "fs_t",
+            "fs_e",
+            "fs_url",
+            "fs_text",
+            "fs_database_help",
+            "fs_csrf_token"
+        ],
+        "tables": [],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "contact",
+        "old": "contact.php",
+        "view": "resources\/views\/visiteur\/contact.blade.php",
+        "controller": "ContactController",
+        "roles": [],
+        "methods": "['GET','POST']",
+        "functions": [
+            "fs_is_database_available",
+            "fs_current_user",
+            "fs_verify_csrf",
+            "fs_database_help",
+            "fsExec",
+            "fsDb",
+            "fsPublicError",
+            "fs_flash",
+            "fs_redirect",
+            "fs_text",
+            "fs_e",
+            "fs_url",
+            "fs_csrf_token"
+        ],
+        "tables": [
+            "contact_messages"
+        ],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "donneur",
+        "old": "donneur.php",
+        "view": "resources\/views\/donneur\/donneur.blade.php",
+        "controller": "DonneurController",
+        "roles": [
+            "offreur"
+        ],
+        "methods": "['GET']",
+        "functions": [
+            "fsRequireRole",
+            "fsDonorProfile",
+            "fsGetDonorStatistics",
+            "fsPageStart",
+            "fs_text",
+            "fs_e",
+            "fs_url",
+            "fsRows",
+            "fsPageEnd"
+        ],
+        "tables": [
+            "fs_notifications",
+            "fs_reviews"
+        ],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace",
+            "membres",
+            "donneur"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "equipe",
+        "old": "equipe.php",
+        "view": "resources\/views\/visiteur\/equipe.blade.php",
+        "controller": "EquipeController",
+        "roles": [],
+        "methods": "['GET']",
+        "functions": [
+            "fs_text"
+        ],
+        "tables": [],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "favoris",
+        "old": "favoris.php",
+        "view": "resources\/views\/beneficiaire\/favoris.blade.php",
+        "controller": "FavorisController",
+        "roles": [
+            "beneficiaire"
+        ],
+        "methods": "['GET']",
+        "functions": [
+            "fsRequireRole",
+            "fsOne",
+            "fsGetFavoriteListings",
+            "fsPageStart",
+            "fs_text",
+            "fsOfferSection",
+            "fsPagination",
+            "fs_json_html",
+            "fsPageEnd"
+        ],
+        "tables": [
+            "fs_favoris"
+        ],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace",
+            "membres",
+            "beneficiaire"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "index",
+        "old": "index.php",
+        "view": "resources\/views\/visiteur\/index.blade.php",
+        "controller": "IndexController",
+        "roles": [],
+        "methods": "['GET']",
+        "functions": [
+            "fs_text",
+            "fs_e",
+            "fs_url",
+            "fs_icon"
+        ],
+        "tables": [],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "inscription",
+        "old": "inscription.php",
+        "view": "resources\/views\/auth\/inscription.blade.php",
+        "controller": "InscriptionController",
+        "roles": [],
+        "methods": "['GET','POST']",
+        "functions": [
+            "fs_current_user",
+            "fsRedirectByRole",
+            "fs_is_database_available",
+            "fs_verify_csrf",
+            "fsRegisterUser",
+            "fs_login_user",
+            "fs_flash",
+            "fsPublicError",
+            "fs_t",
+            "fs_e",
+            "fs_url",
+            "fs_text",
+            "fs_database_help",
+            "fs_csrf_token"
+        ],
+        "tables": [],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "offres",
+        "old": "offres.php",
+        "view": "resources\/views\/visiteur\/offres.blade.php",
+        "controller": "OffresController",
+        "roles": [],
+        "methods": "['GET']",
+        "functions": [
+            "fs_t",
+            "fsGetAvailableListings",
+            "fsPublicError",
+            "fs_e",
+            "fs_text",
+            "fs_url",
+            "fs_icon"
+        ],
+        "tables": [],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "profil-donneur",
+        "old": "profil-donneur.php",
+        "view": "resources\/views\/donneur\/profil-donneur.blade.php",
+        "controller": "ProfilDonneurController",
+        "roles": [
+            "offreur"
+        ],
+        "methods": "['GET','POST']",
+        "functions": [
+            "fsRequireRole",
+            "fsOne",
+            "fs_verify_csrf",
+            "fsCreateDonorProfile",
+            "fs_flash",
+            "fs_redirect",
+            "fsPublicError",
+            "fsPageStart",
+            "fsLeafletAssets",
+            "fsErrors",
+            "fs_text",
+            "fs_e",
+            "fsCsrfField",
+            "fsField",
+            "fsSelect",
+            "fs_url",
+            "fsPageEnd"
+        ],
+        "tables": [
+            "fs_donor_profiles",
+            "fs_user_profiles"
+        ],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace",
+            "membres",
+            "donneur"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "profil",
+        "old": "profil.php",
+        "view": "resources\/views\/compte\/profil.blade.php",
+        "controller": "ProfilController",
+        "roles": [
+            "beneficiaire",
+            "offreur",
+            "administrateur"
+        ],
+        "methods": "['GET','POST']",
+        "functions": [
+            "fsRequireRole",
+            "fsOne",
+            "fs_verify_csrf",
+            "fsUpdateUserProfile",
+            "fs_flash",
+            "fs_redirect",
+            "fsPublicError",
+            "fsPageStart",
+            "fsErrors",
+            "fs_text",
+            "fs_e",
+            "fsCsrfField",
+            "fs_url",
+            "fsField",
+            "fsPageEnd"
+        ],
+        "tables": [
+            "fs_user_profiles",
+            "fs_commandes",
+            "fs_users"
+        ],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "reservations-donneur",
+        "old": "reservations-donneur.php",
+        "view": "resources\/views\/donneur\/reservations-donneur.blade.php",
+        "controller": "ReservationsDonneurController",
+        "roles": [
+            "offreur"
+        ],
+        "methods": "['GET','POST']",
+        "functions": [
+            "fsRequireRole",
+            "fsDonorProfile",
+            "fs_verify_csrf",
+            "fsChangeReservation",
+            "fsTextInput",
+            "fs_flash",
+            "fs_redirect",
+            "fsPublicError",
+            "fsOne",
+            "fsRows",
+            "fsPageStart",
+            "fsErrors",
+            "fs_e",
+            "fs_url",
+            "fs_text",
+            "fsCsrfField",
+            "fsPagination",
+            "fsPageEnd"
+        ],
+        "tables": [
+            "fs_commandes",
+            "fs_offres",
+            "fs_users",
+            "fs_reservation_history"
+        ],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace",
+            "membres",
+            "donneur"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "retrait",
+        "old": "retrait.php",
+        "view": "resources\/views\/donneur\/retrait.blade.php",
+        "controller": "RetraitController",
+        "roles": [
+            "offreur"
+        ],
+        "methods": "['GET','POST']",
+        "functions": [
+            "fsRequireRole",
+            "fsDonorProfile",
+            "fs_verify_csrf",
+            "fsValidatePickup",
+            "fsTextInput",
+            "fs_flash",
+            "fs_redirect",
+            "fsPublicError",
+            "fsPageStart",
+            "fsErrors",
+            "fs_text",
+            "fsCsrfField",
+            "fsField",
+            "fsPageEnd"
+        ],
+        "tables": [],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace",
+            "membres",
+            "donneur"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "sources",
+        "old": "sources.php",
+        "view": "resources\/views\/visiteur\/sources.blade.php",
+        "controller": "SourcesController",
+        "roles": [],
+        "methods": "['GET']",
+        "functions": [
+            "fs_text"
+        ],
+        "tables": [],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "statistiques",
+        "old": "statistiques.php",
+        "view": "resources\/views\/donneur\/statistiques.blade.php",
+        "controller": "StatistiquesController",
+        "roles": [
+            "offreur"
+        ],
+        "methods": "['GET']",
+        "functions": [
+            "fsRequireRole",
+            "fsDonorProfile",
+            "fsReportPeriod",
+            "fsPublicError",
+            "fsGetDonorStatistics",
+            "fsPageStart",
+            "fsErrors",
+            "fsField",
+            "fsSelect",
+            "fs_text",
+            "fs_e",
+            "fs_url",
+            "fsPageEnd"
+        ],
+        "tables": [],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace",
+            "membres",
+            "donneur"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    },
+    {
+        "page": "status",
+        "old": "status.php",
+        "view": "resources\/views\/visiteur\/status.blade.php",
+        "controller": "StatusController",
+        "roles": [],
+        "methods": "['GET']",
+        "functions": [
+            "fs_is_database_available",
+            "fs_text"
+        ],
+        "tables": [],
+        "css": [
+            "style",
+            "offres",
+            "responsive",
+            "theme",
+            "espace"
+        ],
+        "js": [
+            "i18n",
+            "main",
+            "filters",
+            "favoris",
+            "experience",
+            "chatbot",
+            "espace"
+        ]
+    }
+]

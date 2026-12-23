@@ -1,0 +1,3 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const baseline=JSON.parse(await readFile('docs/audit/assets.json','utf8'));let count=0;const manifest={};for(const [file,hash] of Object.entries(baseline)){if(!file.startsWith('assets/'))continue;const actual=createHash('sha256').update(await readFile('public/'+file)).digest('hex');if(actual!==hash)throw Error('Asset modifié : '+file);manifest[file]=actual;count++;}await mkdir('public/build',{recursive:true});await writeFile('public/build/foodshare-assets.json',JSON.stringify(manifest,null,2));console.log(count+' ressources d’origine vérifiées ; aucun bundling ni changement CSS/JS requis.');

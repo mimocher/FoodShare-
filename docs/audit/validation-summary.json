@@ -1,0 +1,50 @@
+{
+    "date": "2026-12-23",
+    "environment": {
+        "laravel": "13.49.0",
+        "php": "8.3.30",
+        "mysql": "8.0.19"
+    },
+    "laravel_tests": {
+        "passed": 11,
+        "assertions": 33,
+        "migration_contract_tests": 9
+    },
+    "http_checks": 110,
+    "http_passed": true,
+    "concurrency_checks": 12,
+    "concurrency_passed": true,
+    "browser_checks": 18,
+    "browser_passed": true,
+    "language_isolation": {
+        "own_cookie": true,
+        "language_persisted": true,
+        "original_cookie_not_overwritten": true
+    },
+    "visual_main": {
+        "pairs": 468,
+        "dom_identical": 468,
+        "pixel_identical": 463,
+        "errors": 0
+    },
+    "visual_fixtures": {
+        "pairs": 90,
+        "dom_identical": 90,
+        "pixel_identical": 90,
+        "errors": 0
+    },
+    "preservation": true,
+    "assets_unchanged": 39,
+    "pdf_parity": {
+        "same_bytes": false,
+        "same_after_metadata_normalization": true,
+        "reference_bytes": 23226,
+        "laravel_bytes": 23226,
+        "reference_sha256": "3c7af42a48a01341bd5fd923fde1671f24734ab73d9904d9a8e72a3fbdcb136e",
+        "laravel_sha256": "3c7af42a48a01341bd5fd923fde1671f24734ab73d9904d9a8e72a3fbdcb136e"
+    },
+    "php_syntax": {
+        "checked": 126,
+        "errors": 0
+    }
+}

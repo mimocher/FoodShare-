@@ -1,0 +1,36 @@
+{
+    "date_utc":  "2026-12-23T22:48:35.4525851Z",
+    "scope":  "Pre-push validation of the Laravel distribution; no MySQL writes performed.",
+    "project":  "FoodShare Laravel",
+    "clean_install":  {
+                          "source":  "Export of staged Git tree",
+                          "composer_install":  true,
+                          "npm_ci":  true,
+                          "key_generation":  true,
+                          "laravel_routes":  36,
+                          "assets_verified":  39,
+                          "unit_tests":  5,
+                          "unit_assertions":  148,
+                          "ddl_plan_objects":  37,
+                          "database_apply_executed":  false
+                      },
+    "php_syntax":  {
+                       "files":  158,
+                       "errors":  0
+                   },
+    "security":  {
+                     "staged_findings":  0,
+                     "synthetic_index_detection":  true,
+                     "synthetic_history_detection":  true,
+                     "synthetic_clean_index_passes":  true,
+                     "private_artifacts_excluded":  true,
+                     "dummy_password_hash_verified_not_a_user_hash":  true
+                 },
+    "preservation":  {
+                         "original_files_checked":  1159,
+                         "original_files_changed":  0,
+                         "original_git_operations":  0,
+                         "mysql_writes_during_publication":  0
+                     },
+    "remote_initial_state":  "Empty repository; no remote commits or conflicts."
+}

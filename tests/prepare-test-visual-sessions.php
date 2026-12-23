@@ -1,0 +1,9 @@
+<?php
+declare(strict_types=1);
+require dirname(__DIR__).'/vendor/autoload.php';$app=require dirname(__DIR__).'/bootstrap/app.php';$app->loadEnvironmentFrom('.env.testing');$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+if(config('database.connections.mysql.database')!=='foodshare_laravel_test')throw new RuntimeException('Copie principale requise.');
+$rows=['visitor'=>null,'beneficiaire'=>App\Models\User::where('role','beneficiaire')->where('statut','actif')->firstOrFail(),'donneur'=>App\Models\User::whereIn('role',['donneur_particulier','donneur_pro'])->where('statut','actif')->firstOrFail(),'admin'=>App\Models\User::where('role','admin')->where('statut','actif')->firstOrFail()];
+$accounts=json_decode(file_get_contents(storage_path('app/migration/functional/accounts.json')),true);foreach(['beneficiaire','donneur','admin'] as $role)$rows[$role]=App\Models\User::findOrFail($accounts[$role]['id']);
+$cookies=[];
+foreach($rows as $role=>$user)foreach(['fr','en','ar'] as $lang){$session=app('session')->driver();$session->setId(Illuminate\Support\Str::random(40));$session->start();Illuminate\Support\Facades\Auth::forgetGuards();if($user)Illuminate\Support\Facades\Auth::login($user);$session->put('foodshare.language',$lang);$session->save();$name=config('session.cookie');$encrypted=app('encrypter')->encrypt(Illuminate\Cookie\CookieValuePrefix::create($name,app('encrypter')->getKey()).$session->getId(),false);$cookies[$role][$lang]=['name'=>$name,'value'=>$encrypted];}
+file_put_contents(storage_path('app/migration/visual-test-laravel-sessions.json'),json_encode($cookies));echo 'Sessions Laravel de comparaison préparées, sans écriture métier.'.PHP_EOL;

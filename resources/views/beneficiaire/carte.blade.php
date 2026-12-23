@@ -1,0 +1,2 @@
+<?php fsPageStart('Carte des donneurs','carte');echo view('components.member-presentation', get_defined_vars())->render();echo view('components.map-panel', get_defined_vars())->render();fsPageEnd();
+?>

@@ -1,0 +1,100 @@
+{
+    "categories": [
+        {
+            "id": 1,
+            "nom": "Boulangerie",
+            "slug": "boulangerie",
+            "icone": "fa-bread-slice",
+            "couleur": "#d97706",
+            "description": null
+        },
+        {
+            "id": 2,
+            "nom": "Plats cuisinés",
+            "slug": "plats-cuisines",
+            "icone": "fa-utensils",
+            "couleur": "#e85c3f",
+            "description": null
+        },
+        {
+            "id": 3,
+            "nom": "Fruits et légumes",
+            "slug": "fruits-legumes",
+            "icone": "fa-carrot",
+            "couleur": "#15803d",
+            "description": null
+        },
+        {
+            "id": 4,
+            "nom": "Produits laitiers",
+            "slug": "produits-laitiers",
+            "icone": "fa-cheese",
+            "couleur": "#2563eb",
+            "description": null
+        },
+        {
+            "id": 5,
+            "nom": "Produits secs",
+            "slug": "produits-secs",
+            "icone": "fa-box",
+            "couleur": "#7c3aed",
+            "description": null
+        },
+        {
+            "id": 6,
+            "nom": "Boissons",
+            "slug": "boissons",
+            "icone": "fa-bottle-water",
+            "couleur": "#0891b2",
+            "description": null
+        },
+        {
+            "id": 7,
+            "nom": "Conserves",
+            "slug": "conserves",
+            "icone": "fa-jar",
+            "couleur": "#b45309",
+            "description": null
+        },
+        {
+            "id": 8,
+            "nom": "Autres",
+            "slug": "autres",
+            "icone": "fa-seedling",
+            "couleur": "#64748b",
+            "description": null
+        }
+    ],
+    "allergens": [
+        {
+            "id": 1,
+            "nom": "Gluten",
+            "icone": "fa-wheat-awn"
+        },
+        {
+            "id": 2,
+            "nom": "Lait \/ Lactose",
+            "icone": "fa-cow"
+        },
+        {
+            "id": 3,
+            "nom": "Œufs",
+            "icone": "fa-egg"
+        },
+        {
+            "id": 4,
+            "nom": "Arachides & Fruits à coque",
+            "icone": "fa-seedling"
+        },
+        {
+            "id": 5,
+            "nom": "Poisson & Crustacés",
+            "icone": "fa-fish"
+        },
+        {
+            "id": 6,
+            "nom": "Soja",
+            "icone": "fa-leaf"
+        }
+    ]
+}

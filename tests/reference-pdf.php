@@ -1,0 +1,2 @@
+<?php
+$root=dirname(__DIR__);require $root.'/storage/app/migration/original/includes/bootstrap.php';$u=fsOne("SELECT id FROM fs_users WHERE role='offreur' AND statut='actif' ORDER BY id LIMIT 1");$bytes=fsGenerateDonorPdfReport((int)$u['id'],'2000-01-01 00:00:00','2101-01-01 00:00:00');file_put_contents($root.'/storage/app/migration/pdf-original.pdf',$bytes);echo 'PDF de référence généré sur la copie en lecture seule.'.PHP_EOL;

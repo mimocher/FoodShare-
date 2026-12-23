@@ -1,0 +1,110 @@
+<?php
+declare(strict_types=1);
+namespace App\Services;
+use PDO; use PDOException; use Throwable; use RuntimeException; use DomainException; use InvalidArgumentException; use LogicException; use DateTimeImmutable; use finfo; use Dompdf;
+
+final class CatalogueService
+{
+public static function fs_offers(): array
+{
+    if (!fs_database()) return [];
+    try { return fsGetAvailableListings([],1,24)['offers']; }
+    catch (PDOException $e) { return []; }
+}
+
+public static function fs_normalize(string $value): string
+{
+    $value = str_replace(['-', '’', "'"], ' ', $value);
+    $value = function_exists('mb_strtolower') ? mb_strtolower($value, 'UTF-8') : strtolower($value);
+    $ascii = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $value);
+    return trim(strtolower($ascii === false ? $value : $ascii));
+}
+
+public static function fs_format_availability(array $offer): string
+{
+    $today = date('Y-m-d');
+    $tomorrow = (new DateTimeImmutable('tomorrow'))->format('Y-m-d');
+    $label = $offer['date'] === $today ? fs_t("Aujourd'hui") : ($offer['date'] === $tomorrow ? fs_t('Demain') : (new DateTimeImmutable($offer['date']))->format('d/m'));
+    $formatTime = static function (string $value): string {
+        [$hour, $minute] = explode(':', $value);
+        return (int) $hour . 'h' . ($minute === '00' ? '' : $minute);
+    };
+    return $label . ' ' . $formatTime($offer['start_time']) . ' - ' . $formatTime($offer['end_time']);
+}
+
+public static function fs_filter_offers(array $offers, array $filters = []): array
+{
+    $terms = preg_split('/\s+/u', fs_normalize((string) ($filters['q'] ?? '')), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+    $location = fs_normalize(trim((string) ($filters['location'] ?? '')));
+    $category = (string) ($filters['category'] ?? '');
+    $availability = (array) ($filters['availability'] ?? []);
+    $providers = (array) ($filters['provider'] ?? []);
+    $today = date('Y-m-d');
+    $tomorrow = (new DateTimeImmutable('tomorrow'))->format('Y-m-d');
+    $daysUntilSunday = (7 - (int) date('w')) % 7;
+    $weekEnd = (new DateTimeImmutable('today'))->modify('+' . $daysUntilSunday . ' days')->format('Y-m-d');
+    $offers = array_values(array_filter($offers, static function (array $offer) use ($terms, $location, $category, $availability, $providers, $today, $tomorrow, $weekEnd): bool {
+        $haystack = fs_normalize(implode(' ', [$offer['title'], $offer['description'], $offer['category'], $offer['category_slug'], $offer['city'], $offer['postal_code']]));
+        foreach ($terms as $term) {
+            if (!str_contains($haystack, $term)) return false;
+        }
+        if ($category !== '' && $category !== 'all' && $category !== 'toutes' && $offer['category_slug'] !== $category) return false;
+        if ($location !== '' && !str_contains(fs_normalize($offer['city'] . ' ' . $offer['postal_code']), $location)) return false;
+        if ($providers !== [] && !in_array($offer['provider_type'], $providers, true)) return false;
+        if ($availability !== []) {
+            $matches = (in_array('today', $availability, true) && $offer['date'] === $today)
+                || (in_array('tomorrow', $availability, true) && $offer['date'] === $tomorrow)
+                || (in_array('week', $availability, true) && $offer['date'] >= $today && $offer['date'] <= $weekEnd);
+            if (!$matches) return false;
+        }
+        return true;
+    }));
+    $latitude = filter_var($filters['lat'] ?? null, FILTER_VALIDATE_FLOAT);
+    $longitude = filter_var($filters['lng'] ?? null, FILTER_VALIDATE_FLOAT);
+    if (($filters['sort'] ?? '') === 'distance' && $latitude !== false && $longitude !== false && abs($latitude) <= 90 && abs($longitude) <= 180) {
+        foreach ($offers as &$offer) {
+            $dLat = deg2rad($offer['latitude'] - $latitude);
+            $dLng = deg2rad($offer['longitude'] - $longitude);
+            $a = sin($dLat / 2) ** 2 + cos(deg2rad($latitude)) * cos(deg2rad($offer['latitude'])) * sin($dLng / 2) ** 2;
+            $offer['distance'] = round(6371 * 2 * atan2(sqrt($a), sqrt(max(0, 1 - $a))), 2);
+        }
+        unset($offer);
+    }
+    $sort = (string) ($filters['sort'] ?? 'newest');
+    usort($offers, static function (array $a, array $b) use ($sort): int {
+        return match ($sort) {
+            'oldest' => strcmp($a['created_at'], $b['created_at']) ?: $b['id'] <=> $a['id'],
+            'price_asc' => $a['price'] <=> $b['price'] ?: $a['id'] <=> $b['id'],
+            'price_desc' => $b['price'] <=> $a['price'] ?: $a['id'] <=> $b['id'],
+            'distance' => ($a['distance'] ?? PHP_FLOAT_MAX) <=> ($b['distance'] ?? PHP_FLOAT_MAX) ?: $a['id'] <=> $b['id'],
+            default => strcmp($b['created_at'], $a['created_at']) ?: $a['id'] <=> $b['id'],
+        };
+    });
+    return $offers;
+}
+
+public static function fs_favorite_ids(): array
+{
+    $user = fs_current_user();
+    $database = fs_database();
+    if ($user === null || $user['role'] !== 'beneficiaire' || $database === null) return [];
+    $statement = $database->prepare('SELECT offre_id FROM fs_favoris WHERE user_id = ? ORDER BY created_at DESC');
+    $statement->execute([$user['id']]);
+    return array_map('intval', $statement->fetchAll(PDO::FETCH_COLUMN));
+}
+
+public static function fs_profiles_available(): bool {
+ $db=fs_database(); if(!$db)return false;
+ try {$db->query('SELECT user_id, ville, telephone FROM fs_user_profiles LIMIT 0'); return true;}
+ catch(PDOException $e){return false;}
+}
+
+public static function fs_categories(): array {
+ $defaults=[''=>'Toutes les catégories','plats-prepares'=>'Plats préparés','boulangerie'=>'Boulangerie','fruits-legumes'=>'Fruits & légumes','produits-laitiers'=>'Produits laitiers','boissons'=>'Boissons','conserves'=>'Conserves','produits-secs'=>'Produits secs','autres'=>'Autres'];
+ $db=fs_database();
+ if(!$db)return $defaults+['viandes-poissons'=>'Viandes & poissons','epicerie'=>'Épicerie'];
+ $categories=[''=>'Toutes les catégories'];
+ foreach($db->query('SELECT slug, nom FROM categories ORDER BY nom')->fetchAll() as $row)$categories[$row['slug']]=$row['nom'];
+ return $categories;
+}
+}

@@ -1,0 +1,284 @@
+{
+    "includes\/about-strip.php": [
+        "fs_url('assets\/images\/logo.svg')) ?",
+        "href=\"<?= fs_e(fs_url('a-propos.php')) ?",
+        "fs_url('assets\/images\/illustrations\/community.svg')) ?"
+    ],
+    "includes\/auth.php": [],
+    "includes\/bootstrap.php": [
+        "fs_url(string $path = ''): string",
+        "fs_url($path), true, 303);",
+        "href=\"'.fs_e(fs_url('index.php')).'\""
+    ],
+    "includes\/chatbot.php": [
+        "fs_url('assets\/images\/logo.svg')) ?"
+    ],
+    "includes\/domain.php": [],
+    "includes\/faq.php": [],
+    "includes\/filters.php": [
+        "action=\"<?= fs_e(fs_url('offres.php')) ?"
+    ],
+    "includes\/footer.php": [
+        "href=\"<?= fs_e(fs_url('index.php')) ?",
+        "fs_url('assets\/images\/logo.svg')) ?",
+        "href=\"<?= fs_e(fs_url($url)) ?",
+        "href=\"<?= fs_e(fs_url('connexion.php')) ?",
+        "href=\"<?= fs_e(fs_url('inscription.php')) ?",
+        "href=\"<?= fs_e(fs_url($url)) ?",
+        "href=\"<?= fs_e(fs_url('equipe.php')) ?",
+        "href=\"<?= fs_e(fs_url('confidentialite.php')) ?",
+        "href=\"<?= fs_e(fs_url('conditions.php')) ?",
+        "href=\"#top\""
+    ],
+    "includes\/header.php": [
+        "href=\"<?= fs_e(fs_url('assets\/images\/favicon.svg')) ?",
+        "href=\"<?= fs_e(fs_url('assets\/css\/'.$sheet.'.css')) ?",
+        "fs_url()]) ?",
+        "fs_url('assets\/js\/'.$script.'.js')) ?",
+        "href=\"#main-content\"",
+        "href=\"<?= fs_e(fs_url('index.php')) ?",
+        "fs_url('assets\/images\/logo.svg')) ?",
+        "href=\"<?= fs_e(fs_url($url)) ?",
+        "action=\"<?= fs_e(fs_url('actions\/langue.php')) ?",
+        "href=\"<?= fs_e(fs_url(fsRoleHome($currentUser))) ?",
+        "action=\"<?= fs_e(fs_url('deconnexion.php')) ?",
+        "href=\"<?= fs_e(fs_url('connexion.php')) ?",
+        "href=\"<?= fs_e(fs_url('inscription.php')) ?"
+    ],
+    "includes\/hero.php": [
+        "fs_url('assets\/images\/hero-foodshare.jpg')) ?"
+    ],
+    "includes\/i18n.php": [],
+    "includes\/icons.php": [
+        "href=\"#icon-' . $safe . '\""
+    ],
+    "includes\/info-sidebar.php": [
+        "href=\"<?= fs_e(fs_url('comment-ca-marche.php')) ?",
+        "fs_url('assets\/images\/illustrations\/'.$image)) ?"
+    ],
+    "includes\/listings.php": [
+        "fs_url('offres.php?donor='.(int)$r['user_id']);$result[]=$r;"
+    ],
+    "includes\/map-panel.php": [],
+    "includes\/member-presentation.php": [
+        "href=\"<?= fs_e(fs_url('assets\/css\/membres.css')) ?",
+        "href=\"<?= fs_e(fs_url($user['role']==='offreur'?'assets\/css\/donneur.css':'assets\/css\/beneficiaire.css')) ?"
+    ],
+    "includes\/offre-card.php": [
+        "fs_url($offer['image'])) ?"
+    ],
+    "includes\/repository.php": [],
+    "includes\/reservations.php": [],
+    "includes\/space-ui.php": [
+        "href=\"'.fs_e(fs_url($route.'?'.http_build_query($query+['page'=",
+        "href=\"'.fs_e(fs_url('assets\/vendor\/leaflet\/leaflet.css')).'\"",
+        "fs_url('assets\/vendor\/leaflet\/leaflet.js')).'\""
+    ],
+    "includes\/statistics.php": [],
+    "includes\/stats-panel.php": [
+        "fs_url('assets\/vendor\/chart.umd.js')) ?"
+    ],
+    "includes\/team.php": [
+        "fs_url($photo)) ?",
+        "href=\"<?= fs_e($member['url']) ?"
+    ],
+    "actions\/donneurs-proches.php": [],
+    "actions\/langue.php": [
+        "fs_url(),'secure'="
+    ],
+    "actions\/rechercher_offres.php": [],
+    "actions\/reserver.php": [
+        "fs_url('connexion.php')],401);fs_redirect('connexion.php');}",
+        "fs_url('commandes.php'),'message'="
+    ],
+    "actions\/sync-favoris.php": [],
+    "actions\/toggle_favori.php": [],
+    "actions\/vue.php": [],
+    "database\/admin.php": [],
+    "database\/demo-maroc-data.php": [],
+    "database\/demo-maroc-tools.php": [],
+    "database\/document-functions.php": [],
+    "database\/expire.php": [],
+    "database\/install.php": [],
+    "database\/provision-user.php": [],
+    "database\/seed-demo.php": [],
+    "database\/seed-realistic-demo.php": [],
+    "database\/snapshot.php": [],
+    "tests\/backend-smoke.php": [
+        "fs_url('offres.php') === '\/FoodShare\/offres.php', 'Les URLs fonctionnent dans un sous-dossier XAMPP.');"
+    ],
+    "tests\/build-seed.php": [],
+    "tests\/concurrency.php": [],
+    "tests\/members-integration.php": [],
+    "tests\/migration-existing.php": [],
+    "tests\/mysql-integration.php": [],
+    "tests\/mysql-native-http.php": [],
+    "tests\/public-backend.php": [
+        "fs_url('index.php')==='\/Projet_FoodShare\/index.php','Nested action base URL');",
+        "fs_url('a-propos.php')==='\/a-propos.php','Root action redirect uses URL separators on Windows');"
+    ],
+    "tests\/reservation-worker.php": [],
+    "tests\/ui-presentation-contracts.php": [],
+    "tests\/verify-realistic-demo.php": [],
+    "a-propos.php": [
+        "fs_url('assets\/images\/hero-foodshare.jpg')) ?",
+        "href=\"<?= fs_e(fs_url('offres.php')) ?",
+        "href=\"<?= fs_e(fs_url('inscription.php')) ?",
+        "href=\"<?= fs_e(fs_url('comment-ca-marche.php')) ?"
+    ],
+    "admin.php": [
+        "href=\"<?= fs_e(fs_url('assets\/css\/admin.css')) ?",
+        "href=\"#admin-overview\"",
+        "fs_url('assets\/images\/logo.svg')) ?",
+        "href=\"#admin-overview\"",
+        "href=\"#admin-icon-grid\"\/",
+        "href=\"#admin-professionals\"",
+        "href=\"#admin-icon-shield\"\/",
+        "href=\"#admin-categories\"",
+        "href=\"#admin-icon-layers\"\/",
+        "href=\"#admin-users\"",
+        "href=\"#admin-icon-users\"\/",
+        "href=\"#admin-messages\"",
+        "href=\"#admin-icon-mail\"\/",
+        "href=\"<?= fs_e(fs_url('offres.php')) ?",
+        "href=\"#admin-icon-arrow\"\/",
+        "href=\"<?= fs_e(fs_url('profil.php')) ?",
+        "href=\"#admin-icon-shield\"\/",
+        "href=\"#admin-professionals\"",
+        "href=\"#admin-icon-arrow\"\/",
+        "href=\"#admin-professionals\"",
+        "href=\"#admin-icon-shield\"\/",
+        "href=\"#admin-icon-arrow\"\/",
+        "href=\"#admin-categories\"",
+        "href=\"#admin-icon-layers\"\/",
+        "href=\"#admin-icon-arrow\"\/",
+        "href=\"#admin-users\"",
+        "href=\"#admin-icon-users\"\/",
+        "href=\"#admin-icon-arrow\"\/",
+        "href=\"#admin-messages\"",
+        "href=\"#admin-icon-mail\"\/",
+        "href=\"#admin-icon-arrow\"\/",
+        "href=\"#admin-icon-shield\"\/",
+        "href=\"<?= fs_e(fs_url('justificatif.php?id='.(int)$p['user_id'])) ?",
+        "href=\"#admin-icon-file\"\/",
+        "href=\"#admin-icon-arrow\"\/",
+        "href=\"#admin-icon-check\"\/",
+        "href=\"#admin-icon-clock\"\/",
+        "href=\"#admin-icon-layers\"\/",
+        "href=\"#admin-icon-plus\"\/",
+        "href=\"#admin-icon-plus\"\/",
+        "href=\"#admin-icon-users\"\/",
+        "href=\"#admin-icon-shield\"\/",
+        "href=\"<?= fs_e(fs_url('admin.php?u_page='.($up-1))) ?",
+        "href=\"<?= fs_e(fs_url('admin.php?u_page='.($up+1))) ?",
+        "href=\"#admin-icon-mail\"\/",
+        "href=\"#admin-icon-mail\"\/",
+        "href=\"#admin-icon-mail\"\/"
+    ],
+    "annonce.php": [
+        "fs_url($p['chemin'])).'\""
+    ],
+    "annonces.php": [
+        "href=\"<?= fs_e(fs_url('annonce.php')) ?",
+        "fs_url($o['image'])) ?",
+        "href=\"<?= fs_e(fs_url('annonce.php?id='.(int)$o['id'])) ?",
+        "href=\"<?= fs_e(fs_url('reservations-donneur.php?offre_id='.(int)$o['id'])) ?"
+    ],
+    "beneficiaire.php": [
+        "fs_url('assets\/images\/illustrations\/community.svg')) ?",
+        "href=\"<?= fs_e(fs_url('favoris.php')) ?",
+        "href=\"<?= fs_e(fs_url('commandes.php')) ?",
+        "href=\"<?= fs_e(fs_url('profil.php')) ?",
+        "href=\"<?= fs_e(fs_url('contact.php')) ?",
+        "href=\"<?= fs_e(fs_url('commandes.php#reservation-'.(int)$r['id'])) ?"
+    ],
+    "carte.php": [],
+    "commandes.php": [
+        "href=\"<?= fs_e(fs_url('offres.php')) ?"
+    ],
+    "comment-ca-marche.php": [
+        "fs_url('assets\/images\/illustrations\/step-find.svg')) ?",
+        "fs_url('assets\/images\/illustrations\/step-find.svg')) ?",
+        "fs_url('assets\/images\/illustrations\/step-login.svg')) ?",
+        "fs_url('assets\/images\/illustrations\/step-login.svg')) ?",
+        "fs_url('assets\/images\/illustrations\/step-collect.svg')) ?",
+        "href=\"<?= fs_e(fs_url($entry['url'])) ?",
+        "href=\"<?= fs_e(fs_url('offres.php')) ?"
+    ],
+    "conditions.php": [],
+    "confidentialite.php": [
+        "href=\"<?= fs_e(fs_url('contact.php')) ?"
+    ],
+    "connexion.php": [
+        "href=\"<?= fs_e(fs_url('index.php')) ?",
+        "fs_url('assets\/images\/logo.svg')) ?",
+        "fs_url('assets\/images\/illustrations\/community.svg')) ?",
+        "action=\"<?= fs_e(fs_url('connexion.php')) ?",
+        "href=\"<?= fs_e(fs_url('inscription.php')) ?",
+        "href=\"<?= fs_e(fs_url('offres.php')) ?"
+    ],
+    "contact.php": [
+        "href=\"<?= fs_e(fs_url('comment-ca-marche.php#faq')) ?",
+        "action=\"<?= fs_e(fs_url('contact.php')) ?"
+    ],
+    "deconnexion.php": [],
+    "donneur.php": [
+        "href=\"<?= fs_e(fs_url('annonce.php')) ?",
+        "href=\"<?= fs_e(fs_url('retrait.php')) ?"
+    ],
+    "equipe.php": [],
+    "favoris.php": [],
+    "index.php": [
+        "href=\"<?= fs_e(fs_url('offres.php')) ?",
+        "href=\"<?= fs_e(fs_url('inscription.php')) ?",
+        "href=\"<?= fs_e(fs_url('comment-ca-marche.php')) ?",
+        "fs_url('assets\/images\/hero-foodshare.jpg')) ?",
+        "fs_url('assets\/images\/illustrations\/community.svg')) ?",
+        "href=\"<?= fs_e(fs_url('offres.php')) ?",
+        "href=\"<?= fs_e(fs_url('inscription.php')) ?",
+        "href=\"<?= fs_e(fs_url('comment-ca-marche.php')) ?"
+    ],
+    "inscription.php": [
+        "href=\"<?= fs_e(fs_url('index.php')) ?",
+        "fs_url('assets\/images\/logo.svg')) ?",
+        "fs_url('assets\/images\/illustrations\/community.svg')) ?",
+        "action=\"<?= fs_e(fs_url('inscription.php')) ?",
+        "href=\"<?= fs_e(fs_url('conditions.php')) ?",
+        "href=\"<?= fs_e(fs_url('confidentialite.php')) ?",
+        "href=\"<?= fs_e(fs_url('connexion.php')) ?"
+    ],
+    "justificatif.php": [],
+    "offres.php": [
+        "action=\"<?= fs_e(fs_url('offres.php')) ?",
+        "href=\"<?= fs_e(fs_url('actions\/rechercher_offres.php')) ?"
+    ],
+    "profil-donneur.php": [
+        "fs_url($p['photo'])).'\" alt=\"Photo du profil\"",
+        "href=\"<?= fs_e(fs_url('profil.php')) ?",
+        "href=\"<?= fs_e(fs_url('donneur.php')) ?"
+    ],
+    "profil.php": [
+        "fs_url($values['photo'])).'\"",
+        "href=\"<?= fs_e(fs_url('profil-donneur.php')) ?",
+        "href=\"<?= fs_e(fs_url('favoris.php')) ?",
+        "href=\"<?= fs_e(fs_url('commandes.php')) ?"
+    ],
+    "rapport.php": [],
+    "reservations-donneur.php": [
+        "href=\"<?= fs_e(fs_url('retrait.php')) ?"
+    ],
+    "retrait.php": [],
+    "router.php": [],
+    "sources.php": [
+        "href=\"https:\/\/fonts.google.com\/\" rel=\"noopener noreferrer\"",
+        "href=\"https:\/\/www.pexels.com\/photo\/1300972\/\" rel=\"noopener noreferrer\"",
+        "href=\"https:\/\/unsplash.com\/photos\/lMcRyBx4G50\" rel=\"noopener noreferrer\"",
+        "href=\"https:\/\/www.pexels.com\/photo\/6995201\/\" rel=\"noopener noreferrer\"",
+        "href=\"https:\/\/unsplash.com\/photos\/M4mJQPaIjnk\" rel=\"noopener noreferrer\"",
+        "href=\"https:\/\/images.unsplash.com\/photo-1610832958506-aa56368176cf\" rel=\"noopener noreferrer\""
+    ],
+    "statistiques.php": [
+        "href=\"<?= fs_e(fs_url('rapport.php?'.http_build_query(['from'="
+    ],
+    "status.php": []
+}

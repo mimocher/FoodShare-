@@ -1,0 +1,195 @@
+{
+    "verified_at": "2026-12-23",
+    "source_files_checked": 1159,
+    "source_files_changed": [],
+    "source_database": {
+        "alerts": {
+            "unchanged": true,
+            "count": 0
+        },
+        "allergens": {
+            "unchanged": true,
+            "count": 6
+        },
+        "audit_logs": {
+            "unchanged": true,
+            "count": 0
+        },
+        "auth_attempts": {
+            "unchanged": true,
+            "count": 10
+        },
+        "badges": {
+            "unchanged": true,
+            "count": 0
+        },
+        "business_profiles": {
+            "unchanged": true,
+            "count": 4
+        },
+        "categories": {
+            "unchanged": true,
+            "count": 8
+        },
+        "contact_messages": {
+            "unchanged": true,
+            "count": 0
+        },
+        "favorites": {
+            "unchanged": true,
+            "count": 12
+        },
+        "listing_allergens": {
+            "unchanged": true,
+            "count": 26
+        },
+        "listing_photos": {
+            "unchanged": true,
+            "count": 18
+        },
+        "listing_views": {
+            "unchanged": true,
+            "count": 156
+        },
+        "listings": {
+            "unchanged": true,
+            "count": 19
+        },
+        "messages": {
+            "unchanged": true,
+            "count": 0
+        },
+        "notifications": {
+            "unchanged": true,
+            "count": 25
+        },
+        "reports": {
+            "unchanged": true,
+            "count": 0
+        },
+        "reservation_history": {
+            "unchanged": true,
+            "count": 21
+        },
+        "reservations": {
+            "unchanged": true,
+            "count": 14
+        },
+        "reviews": {
+            "unchanged": true,
+            "count": 3
+        },
+        "schema_migrations": {
+            "unchanged": true,
+            "count": 4
+        },
+        "user_badges": {
+            "unchanged": true,
+            "count": 0
+        },
+        "users": {
+            "unchanged": true,
+            "count": 10
+        },
+        "verification_history": {
+            "unchanged": true,
+            "count": 0
+        }
+    },
+    "laravel_database": {
+        "alerts": {
+            "matches_source": true,
+            "count": 0
+        },
+        "allergens": {
+            "matches_source": true,
+            "count": 6
+        },
+        "audit_logs": {
+            "matches_source": true,
+            "count": 0
+        },
+        "auth_attempts": {
+            "matches_source": true,
+            "count": 10
+        },
+        "badges": {
+            "matches_source": true,
+            "count": 0
+        },
+        "business_profiles": {
+            "matches_source": true,
+            "count": 4
+        },
+        "categories": {
+            "matches_source": true,
+            "count": 8
+        },
+        "contact_messages": {
+            "matches_source": true,
+            "count": 0
+        },
+        "favorites": {
+            "matches_source": true,
+            "count": 12
+        },
+        "listing_allergens": {
+            "matches_source": true,
+            "count": 26
+        },
+        "listing_photos": {
+            "matches_source": true,
+            "count": 18
+        },
+        "listing_views": {
+            "matches_source": true,
+            "count": 156
+        },
+        "listings": {
+            "matches_source": true,
+            "count": 19
+        },
+        "messages": {
+            "matches_source": true,
+            "count": 0
+        },
+        "notifications": {
+            "matches_source": true,
+            "count": 25
+        },
+        "reports": {
+            "matches_source": true,
+            "count": 0
+        },
+        "reservation_history": {
+            "matches_source": true,
+            "count": 21
+        },
+        "reservations": {
+            "matches_source": true,
+            "count": 14
+        },
+        "reviews": {
+            "matches_source": true,
+            "count": 3
+        },
+        "schema_migrations": {
+            "matches_source": true,
+            "count": 4
+        },
+        "user_badges": {
+            "matches_source": true,
+            "count": 0
+        },
+        "users": {
+            "matches_source": true,
+            "count": 10
+        },
+        "verification_history": {
+            "matches_source": true,
+            "count": 0
+        }
+    },
+    "public_files_identical": true,
+    "all_passed": true
+}

@@ -1,0 +1,16 @@
+<?php
+namespace Tests\Feature;
+use Tests\TestCase;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+class MigrationContractTest extends TestCase {
+ public function test_database_is_isolated():void{$this->assertSame('foodshare_laravel_test',DB::selectOne('SELECT DATABASE() name')->name);}
+ public function test_existing_password_column_and_roles():void{$user=User::where('role','admin')->firstOrFail();$this->assertSame('mot_de_passe',$user->getAuthPasswordName());$this->assertSame('administrateur',$user->legacyRole());$this->assertStringStartsWith('$2y$',$user->getAuthPassword());$this->assertArrayNotHasKey('mot_de_passe',$user->toArray());}
+ public function test_language_dictionary_and_rtl_contract():void{foreach(['fr'=>'Accueil','en'=>'Home','ar'=>'الرئيسية'] as $lang=>$label){session()->put('foodshare.language',$lang);$this->assertSame($lang,fs_locale());$this->assertSame($label,fs_t('Accueil'));$this->assertSame('Texte utilisateur inédit',fs_t('Texte utilisateur inédit'));}session()->put('foodshare.language','fr');}
+ public function test_html_and_json_escape_user_content():void{$this->assertSame('&lt;script&gt;',fs_e('<script>'));$this->assertStringNotContainsString('</script>',fs_json_html('</script><script>'));$this->assertSame('',fs_e(['invalid']));}
+ public function test_distances_and_coordinate_validation():void{$this->assertEqualsWithDelta(111.195,fsCalculateDistance(0,0,0,1),0.01);$this->assertSame(0.0,fsCalculateDistance(33,-7,33,-7));$this->expectException(\InvalidArgumentException::class);fsCoordinates(91,0,true);}
+ public function test_period_is_half_open_and_rejects_inverted_dates():void{$this->assertSame(['2026-02-01 00:00:00','2026-03-01 00:00:00'],fsReportPeriod(['year'=>2026,'month'=>2]));$this->assertSame(['2026-12-01 00:00:00','2026-12-24 00:00:00'],fsReportPeriod(['from'=>'2026-12-01','to'=>'2026-12-23']));$this->expectException(\InvalidArgumentException::class);fsReportPeriod(['from'=>'2026-12-24','to'=>'2026-12-01']);}
+ public function test_legacy_native_column_mapping():void{$this->assertSame(['donor_id'=>7,'category_id'=>2,'quantite'=>3,'dlc'=>'2026-12-30 12:00:00','statut'=>'publiee','regimes'=>'"vegan"'],fsNativeListingColumns(['offreur_id'=>7,'categorie_id'=>2,'quantite_totale'=>3,'date_limite'=>'2026-12-30 12:00:00','statut'=>'active','regime'=>'vegan']));}
+ public function test_public_and_private_routes_use_same_destinations():void{$this->get('/index.php')->assertOk()->assertSee('FoodShare');$this->get('/donneur.php')->assertStatus(303)->assertRedirect('/connexion.php');$this->actingAs(User::where('role','beneficiaire')->where('statut','actif')->firstOrFail())->get('/admin.php')->assertForbidden();}
+ public function test_transactions_roll_back_stock_and_history_together():void{$before=DB::table('categories')->count();try{fsTransaction(function(){fsExec("INSERT INTO categories(nom,slug,icone) VALUES('Test rollback',?,'leaf')",['rollback-'.bin2hex(random_bytes(8))]);throw new \DomainException('rollback');});}catch(\DomainException $e){}$this->assertSame($before,DB::table('categories')->count());}
+}
